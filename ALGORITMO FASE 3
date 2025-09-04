@@ -1,0 +1,109 @@
+# Gestor de Notas Académicas
+# Fase 3 - Condicionales, contadores, búsqueda lineal y actualización
+
+notas = []  # lista para guardar notas
+contador_notas = 0  # cuántas notas se han guardado
+
+
+def registrar_nota():
+    # Permite registrar una nota, solo si es número entre 0 y 100
+    global contador_notas
+    try:
+        nota = float(input("Ingrese la nota (0-100): "))
+        if 0 <= nota <= 100:
+            notas.append(nota)
+            contador_notas += 1
+            print("✅ Nota registrada.")
+        else:
+            print("⚠️ La nota debe estar entre 0 y 100.")
+    except ValueError:
+        print("⚠️ Debe ingresar un número válido.")
+
+
+def mostrar_notas():
+    # Muestra todas las notas registradas
+    if len(notas) == 0:
+        print("⚠️ No hay notas registradas.")
+    else:
+        print("\n📘 Notas registradas:")
+        for i, n in enumerate(notas):
+            print(f"Nota {i+1}: {n}")
+
+
+def calcular_promedio():
+    # Calcula el promedio de todas las notas
+    if len(notas) == 0:
+        print("⚠️ No hay notas para calcular promedio.")
+    else:
+        promedio = sum(notas) / len(notas)
+        print(f"📊 El promedio es: {promedio:.2f}")
+
+
+def buscar_nota():
+    # Busca una nota exacta dentro de la lista
+    try:
+        valor = float(input("Ingrese la nota a buscar: "))
+        encontrado = False
+        for i, n in enumerate(notas):
+            if n == valor:
+                print(f"✅ Nota encontrada en la posición {i+1}.")
+                encontrado = True
+                break
+        if not encontrado:
+            print("❌ Nota no encontrada.")
+    except ValueError:
+        print("⚠️ Entrada inválida, debe ser un número.")
+
+
+def actualizar_nota():
+    # Permite modificar una nota ya registrada
+    try:
+        indice = int(input("Ingrese el número de la nota que desea actualizar: ")) - 1
+        if 0 <= indice < len(notas):
+            nueva = float(input("Ingrese la nueva nota (0-100): "))
+            if 0 <= nueva <= 100:
+                notas[indice] = nueva
+                print("✅ Nota actualizada.")
+            else:
+                print("⚠️ La nota debe estar entre 0 y 100.")
+        else:
+            print("⚠️ Número inválido.")
+    except ValueError:
+        print("⚠️ Entrada inválida.")
+
+
+def menu():
+    # Menú principal del sistema
+    while True:
+        print("\n--- MENÚ PRINCIPAL ---")
+        print("1. Registrar nota")
+        print("2. Mostrar notas")
+        print("3. Calcular promedio")
+        print("4. Buscar nota")
+        print("5. Actualizar nota")
+        print("6. Mostrar cantidad de notas")
+        print("7. Salir")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            registrar_nota()
+        elif opcion == "2":
+            mostrar_notas()
+        elif opcion == "3":
+            calcular_promedio()
+        elif opcion == "4":
+            buscar_nota()
+        elif opcion == "5":
+            actualizar_nota()
+        elif opcion == "6":
+            print(f"📊 Total de notas: {contador_notas}")
+        elif opcion == "7":
+            print("👋 Saliendo...")
+            break
+        else:
+            print("⚠️ Opción inválida.")
+
+
+# Ejecutar el programa
+menu()
